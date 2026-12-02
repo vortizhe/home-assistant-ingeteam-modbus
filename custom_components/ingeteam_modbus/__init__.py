@@ -225,9 +225,11 @@ class IngeteamModbusHub:
             _LOGGER.warning(
                 "Modbus exception occurred while reading block %s: %s", block.key, e
             )
+            self.close()
             return False
         except Exception:
             _LOGGER.exception("Unexpected error while reading block %s", block.key)
+            self.close()
             return False
 
     @property
